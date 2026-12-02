@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Байланыс және пікірлер — MedCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="appointment.html">Дәрігерге жазылу</a>
+      <a href="health.html">Көрсеткіштер</a>
+      <a href="learning.html">Бейне оқу</a>
+      <a href="contact.html" class="active" aria-current="page">Байланыс</a>
+      <a href="profile.html">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+  <main>
+    <section class="container page-intro">
+      <span class="chip">MEDCARE · АЛМАТЫ</span>
+      <h1>Байланыс және пациент пікірлері</h1>
+      <p>Алматыдағы орталықтың мекенжайы, жұмыс уақыты және карта.</p>
+    </section>
+<section class="container content-section" id="reviews">
+      <div class="section-heading">
+        <div>
+          <span class="chip">Пациент тәжірибесі</span>
+          <h2>Пікірлер мен бағалар</h2>
+        </div>
+      </div>
+      <div class="review-grid">
+        <article class="glass review-card">
+          <div class="stars" aria-label="5 жұлдыз">★★★★★</div>
+          <p>«Күні мен уақытын таңдау өте жеңіл болды. Дәрігерге жазылу бірнеше минутты алды.»</p>
+          <b>— Айша К.</b>
+        </article>
+        <article class="glass review-card">
+          <div class="stars" aria-label="5 жұлдыз">★★★★★</div>
+          <p>«Қан қысымы мен пульсымды графиктен бақылауға болады. Динамиканы көру ыңғайлы.»</p>
+          <b>— Нұрлан А.</b>
+        </article>
+        <article class="glass review-card">
+          <div class="stars" aria-label="4 жұлдыз">★★★★☆</div>
+          <p>«Мекенжай мен байланыс ақпараты бір жерде жинақталған. Дәрігерді таңдау түсінікті.»</p>
+          <b>— Диана С.</b>
+        </article>
+      </div>
+    </section>
+
+    <section class="container content-section" id="contact">
+      <div class="section-heading">
+        <div>
+          <span class="chip">Алматы қаласының картасы</span>
+          <h2>Алматы картасы</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <article class="glass contact-card">
+          <span class="contact-label">Мекенжай</span>
+          <h3>Алматы қ., Абай даңғылы, 58</h3>
+          <span class="contact-label">Телефон</span>
+          <a href="tel:+77271234567">+7 (727) 123-45-67</a>
+          <span class="contact-label">Жұмыс уақыты</span>
+          <p>Дүйсенбі–Жұма: 08:00–20:00<br>Сенбі–Жексенбі: 09:00–18:00</p>
+          <span class="contact-label">Картаны ашу</span>
+          <p>Оң жақтағы картаны басыңыз — Google Maps Алматыны ашады.</p>
+        </article>
+        <a class="map-card map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Almaty%2C%20Kazakhstan" target="_blank" rel="noopener noreferrer" aria-label="Google Maps-та Алматы қаласын ашу">
+          <div class="map-grid" aria-hidden="true"></div>
+          <div class="map-road road-a"></div>
+          <div class="map-road road-b"></div>
+          <span class="map-city-label">Алматы қаласы</span>
+          <div class="map-pin"><i></i><span>Алматы</span></div>
+          <span class="map-open-cta">Google Maps-та ашу <b>↗</b></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Қалай жұмыс істейді?</h2>
+      <div class="grid steps">
+        <div class="glass reveal"><span class="num">1</span><h3>Дәрігерді таңда</h3><p>Мамандық пен уақытты өзің белгілейсің.</p></div>
+        <div class="glass reveal"><span class="num">2</span><h3>Жазыл</h3><p>Бір форма — және қабылдау брондалды.</p></div>
+        <div class="glass reveal"><span class="num">3</span><h3>Бақыла</h3><p>Көрсеткіштер графикпен көрінеді.</p></div>
+      </div>
+    </section>
+
+  </main>
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+

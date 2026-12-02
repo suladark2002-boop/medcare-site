@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedCare — Болашақтың денсаулық сақтауы</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html" class="active" aria-current="page">Басты бет</a>
+      <a href="appointment.html">Дәрігерге жазылу</a>
+      <a href="health.html">Көрсеткіштер</a>
+      <a href="learning.html">Бейне оқу</a>
+      <a href="contact.html">Байланыс</a>
+      <a href="profile.html">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-in">
+          <span class="chip">MedTech · 2026</span>
+          <h1>Сәлем!<br>Денсаулығыңды <em>бірге бақылайық</em></h1>
+          <p>Дәрігерге 30 секундта жазыл, пульс пен қан қысымыңды бақыла, графиктен өзгерісті көр.</p>
+          <div class="actions">
+            <a class="btn" href="appointment.html">Дәрігерге жазылу</a>
+            <a class="btn ghost" href="health.html">Көрсеткіштерді бақылау</a>
+          </div>
+        </div>
+
+        <div class="showcase">
+          <div class="glass mini wide">
+            <span>Денсаулық индексі</span>
+            <b class="big-num">78<small>%</small></b>
+            <div class="track"><i style="width: 78%"></i></div>
+          </div>
+          <div class="glass mini pulse-card">
+            <div class="pulse-heading">
+              <span>Пульс</span>
+              <i class="pulse-dot" aria-hidden="true"></i>
+            </div>
+            <b class="mid-num"><span id="heroPulse">72</span> <small>соққы/мин</small></b>
+            <em class="good" id="heroPulseStatus">Қалыпты</em>
+            <svg class="pulse-wave" viewBox="0 0 240 54" role="img" aria-label="Пульс толқыны">
+              <polyline class="pulse-guide" points="0,27 240,27"></polyline>
+              <polyline class="pulse-line" points="0,27 18,27 24,23 30,27 42,27 48,27 54,27 60,27 66,3 72,49 78,27 84,27 96,27 102,27 108,27 114,23 120,27 132,27 138,27 144,27 150,27 156,3 162,49 168,27 174,27 186,27 192,27 198,27 204,23 210,27 222,27 228,27 234,27 240,27"></polyline>
+            </svg>
+          </div>
+          <div class="glass mini center">
+            <div class="ring" style="--p: 85"><b>85%</b></div>
+            <span>Жазылу белсенділігі</span>
+          </div>
+          <div class="glass calendar-card wide">
+            <div class="calendar-head">
+              <div>
+                <span>Жоспар</span>
+                <b id="calendarTitle">Желтоқсан 2026</b>
+              </div>
+              <div class="calendar-nav" aria-label="Күнтізбе навигациясы">
+                <button type="button" id="calendarPrev" aria-label="Алдыңғы ай">‹</button>
+                <button type="button" id="calendarNext" aria-label="Келесі ай">›</button>
+              </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid" aria-label="Айлық күнтізбе"></div>
+            <div class="calendar-selection" aria-live="polite">
+              <div class="calendar-selection-copy">
+                <span>Таңдалған күн</span>
+                <b id="calendarSelectedDate">—</b>
+                <p id="calendarSelectedNote">Күнді басып, қабылдауларды қараңыз.</p>
+              </div>
+              <a class="calendar-book-link" id="calendarBookLink" href="appointment.html">Осы күнге жазылу <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="medical-scan">
+        <div class="scan-grid" aria-hidden="true"></div>
+        <div class="scan-header">
+          <div>
+            <span>Жүйелік тексеру · демо режимі</span>
+            <h2>BioScan бақылау панелі</h2>
+            <p class="scan-intro">Сақталған пульс пен қысымды көрсетеді. Нақты сенсор өлшемі немесе медициналық қорытынды емес.</p>
+          </div>
+          <button class="scan-button" id="scanButton" type="button" aria-controls="scanStatus"><i></i><span>Демо тексерісті бастау</span></button>
+        </div>
+        <div class="scan-progress" role="progressbar" aria-label="Демо тексерістің барысы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="scanProgress"></i></div>
+        <div class="scan-status"><i></i><span id="scanStatus" aria-live="polite">Сақталған өлшем күтілуде</span></div>
+
+        <div class="scan-layout">
+          <div class="scan-metrics">
+            <div class="scan-metric">
+              <span>Пульс</span>
+              <b id="scanPulse">—</b>
+              <small>соққы/мин</small>
+            </div>
+            <div class="scan-metric">
+              <span>Қанықтылық</span>
+              <b id="scanSpo2">—</b>
+              <small>SpO₂ сенсоры жоқ</small>
+            </div>
+            <div class="scan-metric">
+              <span>Қысым</span>
+              <b id="scanPressure">—</b>
+              <small>mmHg</small>
+            </div>
+          </div>
+
+          <div class="body-scan" role="group" aria-label="Дене аймағын таңдауға болатын сұлба">
+            <div class="orbit-stage">
+              <div class="orbit-metrics orbit-left" aria-label="Ұйқы және белсенділік көрсеткіштері">
+                <button class="orbit-card orbit-card-button" type="button" data-orbit-toggle aria-expanded="false" aria-controls="sleepInfo">
+  <span class="orbit-icon" aria-hidden="true">☾</span>
+  <span class="orbit-label">ҰЙҚЫ</span>
+  <b>—</b>
+  <small data-orbit-hint>Ақпарат үшін басыңыз</small>
+  <span class="orbit-detail" id="sleepInfo" hidden>Ұйқы ағзаға тынығуға және қалпына келуге көмектеседі. Ұйқы ұзақтығы құрылғыдан не қолмен енгізілген деректен алынады; әзірге дерек жоқ.</span>
+</button>
+                <button class="orbit-card orbit-card-button" type="button" data-orbit-toggle aria-expanded="false" aria-controls="activityInfo">
+  <span class="orbit-icon" aria-hidden="true">↗</span>
+  <span class="orbit-label">БЕЛСЕНДІЛІК</span>
+  <b>—</b>
+  <small data-orbit-hint>Ақпарат үшін басыңыз</small>
+  <span class="orbit-detail" id="activityInfo" hidden>Белсенділік күн ішіндегі қимыл мен жаттығуды көрсетеді. Қадам саны не жаттығу мәліметі қосылмаған.</span>
+</button>
+              </div>
+              <div class="body-figure">
+              <div class="scan-beam"></div>
+              <svg viewBox="0 0 220 420" role="img" aria-label="Адам денесінің анатомиялық желілік сұлбасы">
+                <defs>
+                  <linearGradient id="bodyLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c94a8" stop-opacity=".08"/><stop offset=".24" stop-color="#c8d9e8" stop-opacity=".23"/><stop offset=".5" stop-color="#edf5ff" stop-opacity=".27"/><stop offset=".78" stop-color="#bdd1e1" stop-opacity=".19"/><stop offset="1" stop-color="#71899e" stop-opacity=".08"/></linearGradient>
+                  <radialGradient id="bodyVolume" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#f1f7ff" stop-opacity=".34"/><stop offset=".52" stop-color="#afc8dc" stop-opacity=".16"/><stop offset="1" stop-color="#829cb2" stop-opacity=".025"/></radialGradient>
+                  <clipPath id="bioHumanClip"><path d="M110 8 C94 8 83 22 83 39 C83 54 89 64 98 70 L98 78 C87 81 77 85 69 92 C61 100 58 111 55 123 L39 169 C36 179 39 189 46 195 C50 199 55 201 59 197 C63 193 65 186 68 177 L77 149 L79 197 C79 214 86 226 98 234 C88 243 84 255 82 270 L77 364 C75 380 69 392 75 399 C81 406 92 407 98 402 L104 389 C106 378 107 357 107 338 C107 315 107 291 110 276 C113 291 113 315 113 338 C113 357 114 378 116 389 L122 402 C128 407 139 406 145 399 C151 392 145 380 143 364 L138 270 C136 255 132 243 122 234 C134 226 141 214 141 197 L143 149 L152 177 C155 186 157 193 161 197 C165 201 170 199 174 195 C181 189 184 179 181 169 L165 123 C162 111 159 100 151 92 C143 85 133 81 122 78 L122 70 C131 64 137 54 137 39 C137 22 126 8 110 8 Z"/></clipPath>
+                </defs>
+                <path class="body-silhouette" d="M110 8 C94 8 83 22 83 39 C83 54 89 64 98 70 L98 78 C87 81 77 85 69 92 C61 100 58 111 55 123 L39 169 C36 179 39 189 46 195 C50 199 55 201 59 197 C63 193 65 186 68 177 L77 149 L79 197 C79 214 86 226 98 234 C88 243 84 255 82 270 L77 364 C75 380 69 392 75 399 C81 406 92 407 98 402 L104 389 C106 378 107 357 107 338 C107 315 107 291 110 276 C113 291 113 315 113 338 C113 357 114 378 116 389 L122 402 C128 407 139 406 145 399 C151 392 145 380 143 364 L138 270 C136 255 132 243 122 234 C134 226 141 214 141 197 L143 149 L152 177 C155 186 157 193 161 197 C165 201 170 199 174 195 C181 189 184 179 181 169 L165 123 C162 111 159 100 151 92 C143 85 133 81 122 78 L122 70 C131 64 137 54 137 39 C137 22 126 8 110 8 Z"/>
+                <g class="body-volume" clip-path="url(#bioHumanClip)">
+                  <ellipse cx="110" cy="139" rx="31" ry="55"/><ellipse cx="89" cy="138" rx="10" ry="39"/><ellipse cx="131" cy="138" rx="10" ry="39"/>
+                  <ellipse cx="110" cy="215" rx="23" ry="34"/><ellipse cx="94" cy="286" rx="12" ry="56"/><ellipse cx="126" cy="286" rx="12" ry="56"/>
+                  <ellipse cx="66" cy="143" rx="8" ry="36"/><ellipse cx="154" cy="143" rx="8" ry="36"/>
+                </g>
+                <g class="body-mesh" clip-path="url(#bioHumanClip)">
+                  <path d="M85 28 C94 15 101 13 110 13 C119 13 126 15 135 28 M91 54 C98 64 103 67 110 67 C117 67 122 64 129 54"/>
+                  <path d="M78 100 C91 91 101 92 110 101 C119 92 129 91 142 100 M85 124 C95 117 102 119 109 126 M135 124 C125 117 118 119 111 126"/>
+                  <path d="M89 166 C96 172 103 174 110 174 C117 174 124 172 131 166 M94 191 C100 196 105 198 110 198 C115 198 120 196 126 191"/>
+                  <path d="M88 238 C96 247 103 250 110 250 C117 250 124 247 132 238 M90 284 C96 290 101 291 106 288 M130 284 C124 290 119 291 114 288"/>
+                  <path d="M91 314 C96 320 101 321 105 318 M129 314 C124 320 119 321 115 318 M84 355 C90 362 96 362 101 358 M136 355 C130 362 124 362 119 358"/>
+                </g>
+                <g class="body-lines" clip-path="url(#bioHumanClip)">
+                  <path d="M110 22 C99 22 92 30 92 40 C92 51 100 59 110 59 C120 59 128 51 128 40 C128 30 121 22 110 22 Z"/>
+                  <path d="M97 38 C100 36 103 37 105 39 M115 39 C118 37 121 36 124 38 M110 40 L108 47 L111 49 M104 54 C108 57 112 57 116 54"/>
+                  <path d="M98 72 C101 80 119 80 122 72 M83 96 C93 90 103 93 110 101 C117 93 127 90 137 96"/>
+                  <path d="M82 106 C90 100 102 103 109 112 C106 123 98 128 88 125 C84 119 82 113 82 106 Z M138 106 C130 100 118 103 111 112 C114 123 122 128 132 125 C136 119 138 113 138 106 Z"/>
+                  <path d="M110 111 C109 130 109 144 110 154 M95 143 C100 140 105 141 109 145 M125 143 C120 140 115 141 111 145"/>
+                  <path d="M96 158 C100 154 105 155 109 159 M111 159 C115 155 120 154 124 158 M98 173 C102 169 106 170 109 174 M111 174 C114 170 118 169 122 173 M101 188 C104 185 107 185 109 189 M111 189 C113 185 116 185 119 188 M109 202 C110 204 110 204 111 202"/>
+                  <path d="M80 105 C74 118 73 134 76 148 C77 158 75 170 70 180 M140 105 C146 118 147 134 144 148 C143 158 145 170 150 180"/>
+                  <path d="M85 116 C80 128 81 141 86 151 M135 116 C140 128 139 141 134 151 M83 157 C80 168 80 178 85 187 M137 157 C140 168 140 178 135 187"/>
+                  <path d="M96 235 C101 242 106 245 110 246 C114 245 119 242 124 235 M97 249 C100 257 104 263 107 267 M123 249 C120 257 116 263 113 267"/>
+                  <path d="M94 267 C91 285 89 299 88 312 M99 271 C97 287 96 301 96 311 M126 267 C129 285 131 299 132 312 M121 271 C123 287 124 301 124 311"/>
+                  <path d="M88 314 C92 320 97 321 102 318 M132 314 C128 320 123 321 118 318 M96 325 C94 341 93 358 94 372 M124 325 C126 341 127 358 126 372"/>
+                  <path d="M49 178 C54 182 58 183 63 180 M48 188 L47 197 M53 190 L53 201 M59 188 L60 198 M171 180 C166 183 162 182 157 178 M172 188 L173 197 M167 190 L167 201 M161 188 L160 198"/>
+                  <path d="M77 389 C84 394 93 395 101 390 M119 390 C127 395 136 394 143 389 M107 390 L110 396 L113 390"/>
+                </g>
+                <g class="xray-bones" clip-path="url(#bioHumanClip)" aria-hidden="true">
+                  <path class="xray-spine" d="M110 69 C109 91 111 100 110 112 C109 130 111 147 110 164 C109 182 111 201 110 220 C109 231 110 239 110 247 M110 266 C109 288 111 310 110 333 C109 353 111 374 110 393"/>
+                  <path class="xray-vertebrae" d="M105 88h10 M104 99h12 M104 111h12 M104 123h12 M104 135h12 M104 147h12 M104 159h12 M104 171h12 M104 183h12 M104 195h12 M104 207h12 M105 219h10 M105 270h10 M105 282h10 M105 294h10 M105 306h10 M105 318h10 M105 330h10 M105 342h10 M105 354h10 M105 366h10 M106 378h8"/>
+                  <path class="xray-ribs" d="M107 111 C99 105 90 105 84 110 C80 114 83 121 89 124 C96 127 102 124 108 121 M113 111 C121 105 130 105 136 110 C140 114 137 121 131 124 C124 127 118 124 112 121 M107 123 C99 118 90 118 85 123 C81 127 84 134 90 137 C97 140 102 137 108 133 M113 123 C121 118 130 118 135 123 C139 127 136 134 130 137 C123 140 118 137 112 133 M107 136 C99 132 91 132 87 137 C84 141 87 147 92 150 C98 153 103 150 108 146 M113 136 C121 132 129 132 133 137 C136 141 133 147 128 150 C122 153 117 150 112 146 M107 149 C100 146 94 146 90 150 C87 154 89 160 94 163 C99 166 104 162 108 159 M113 149 C120 146 126 146 130 150 C133 154 131 160 126 163 C121 166 116 162 112 159 M108 162 C102 159 97 160 94 164 C92 168 94 173 98 176 C102 178 105 175 109 172 M112 162 C118 159 123 160 126 164 C128 168 126 173 122 176 C118 178 115 175 111 172 M108 175 C103 173 100 174 98 178 C97 182 99 186 102 188 C105 189 107 186 109 184 M112 175 C117 173 120 174 122 178 C123 182 121 186 118 188 C115 189 113 186 111 184"/>
+                  <path class="xray-limbs" d="M81 105 C74 119 74 135 78 149 L84 174 M139 105 C146 119 146 135 142 149 L136 174 M85 184 L96 216 M135 184 L124 216 M98 239 C103 246 107 249 110 250 C113 249 117 246 122 239 M98 249 C93 265 92 289 94 310 L97 331 M122 249 C127 265 128 289 126 310 L123 331 M97 331 L94 371 M123 331 L126 371"/>
+                </g>
+                <g class="body-dots"><circle cx="110" cy="112" r="3"/><circle cx="80" cy="124" r="2.5"/><circle cx="140" cy="124" r="2.5"/><circle cx="110" cy="172" r="3"/><circle cx="98" cy="303" r="2.5"/><circle cx="125" cy="303" r="2.5"/></g>
+              </svg>
+              <button class="scan-point scan-point-head" type="button" data-region="Бас" data-info="Ми сезім мүшелерімен бірге ойлау мен қимылдарды үйлестіруге қатысады." aria-label="Бас аймағы туралы ақпарат" aria-pressed="false"></button>
+              <button class="scan-point scan-point-chest" type="button" data-region="Кеуде" data-info="Кеуде қуысында жүрек пен өкпе орналасқан. Жүрек қанды айдайды, өкпе тыныс алуға қатысады." aria-label="Кеуде аймағы туралы ақпарат" aria-pressed="false"></button>
+              <button class="scan-point scan-point-arm" type="button" data-region="Қол" data-info="Қол мен иық затты ұстауға, көтеруге және түрлі қимыл жасауға көмектеседі." aria-label="Қол аймағы туралы ақпарат" aria-pressed="false"></button>
+              <button class="scan-point scan-point-abdomen" type="button" data-region="Іш" data-info="Іш аймағында ас қорыту мүшелері орналасқан. Ас қорыту тағамды қоректік заттарға ыдыратады." aria-label="Іш аймағы туралы ақпарат" aria-pressed="false"></button>
+              <button class="scan-point scan-point-leg" type="button" data-region="Аяқ" data-info="Аяқтар денені тіреп, тұруға және жүруге қатысады." aria-label="Аяқ аймағы туралы ақпарат" aria-pressed="false"></button>
+            </div>
+              <div class="orbit-metrics orbit-right" aria-label="Қалпына келу және стресс көрсеткіштері">
+                <button class="orbit-card orbit-card-highlight orbit-card-button" type="button" data-orbit-toggle aria-expanded="false" aria-controls="recoveryInfo">
+  <span class="orbit-icon" aria-hidden="true">◎</span>
+  <span class="orbit-label">ҚАЛПЫНА КЕЛУ</span>
+  <b>—</b>
+  <small data-orbit-hint>Ақпарат үшін басыңыз</small>
+  <span class="orbit-detail" id="recoveryInfo" hidden>Қалпына келу ұйқы, белсенділік және демалыс туралы дерекпен бағаланады. Қазір мәлімет енгізілмеген, сондықтан пайыз көрсетілмейді.</span>
+</button>
+                <button class="orbit-card orbit-card-button" type="button" data-orbit-toggle aria-expanded="false" aria-controls="stressInfo">
+  <span class="orbit-icon" aria-hidden="true">◇</span>
+  <span class="orbit-label">СТРЕСС</span>
+  <b>—</b>
+  <small data-orbit-hint>Ақпарат үшін басыңыз</small>
+  <span class="orbit-detail" id="stressInfo" hidden>Стресс — ағзаның қысымға беретін жауабы. Деңгейді бағалау үшін өлшем немесе арнайы дерек қажет. Қазір бұл бетте стресс өлшемі енгізілмеген.</span>
+</button>
+              </div>
+            </div>
+            <button class="orbit-card orbit-nutrition orbit-card-button" type="button" data-orbit-toggle aria-expanded="false" aria-controls="nutritionInfo">
+  <span class="orbit-icon" aria-hidden="true">✦</span>
+  <span class="orbit-label">ТАМАҚТАНУ</span>
+  <b>—</b>
+  <small data-orbit-hint>Ақпарат үшін басыңыз</small>
+  <span class="orbit-detail" id="nutritionInfo" hidden>Тамақтану дерегі тағам күнделігіне сүйенеді. Бұл демо бетте ас мәзірі енгізілмеген.</span>
+</button>
+            <div class="scan-region-info" id="scanRegionInfo" aria-live="polite">
+              <span>ДЕНЕ БӨЛІГІ</span>
+              <div><b id="scanRegionTitle">Аймақты таңдаңыз</b><p id="scanRegionDescription">Сары нүктені басқанда осы жерден қысқаша ақпарат көрінеді.</p></div>
+            </div>
+          </div>
+
+          <div class="scan-charts">
+            <div class="scan-chart-card">
+              <div class="chart-title"><span>ЭКГ үлгісі</span><b id="scanEcg">Демо сигнал</b></div>
+              <svg viewBox="0 0 260 70" role="img" aria-label="Нақты өлшем емес, демонстрациялық ЭКГ сигналы">
+                <g class="chart-grid-lines">
+                  <path d="M0 35H260M0 17.5H260M0 52.5H260"/>
+                </g>
+                <polyline class="ecg-line" points="0,40 30,40 38,38 44,42 52,40 62,40 72,8 82,64 92,40 122,40 132,38 138,42 146,40 156,40 166,8 176,64 186,40 216,40 226,38 232,42 240,40 260,40"/>
+              </svg>
+            </div>
+            <div class="scan-chart-card">
+              <div class="chart-title"><span>Температура дерегі</span><b id="scanTemperature">Өлшенбеген</b></div>
+              <svg viewBox="0 0 260 70" role="img" aria-label="Температура өлшемі жоқ">
+                <g class="chart-grid-lines">
+                  <path d="M0 35H260M0 17.5H260M0 52.5H260"/>
+                </g>
+                <polyline class="temperature-line" points="0,35 260,35"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <section class="camera-scan" id="cameraScan" aria-labelledby="cameraScanTitle">
+          <div class="camera-copy">
+            <span class="camera-kicker">ҚОСЫМША ДЕМО</span>
+            <h3 id="cameraScanTitle">Камерамен фото скан</h3>
+            <p>Камераны өзіңіз қосып, фото түсіріңіз. Сурет осы бетте ғана өңделеді; медициналық нәтиже бермейді.</p>
+          </div>
+          <div class="camera-preview" id="cameraPreview">
+            <div class="camera-placeholder" id="cameraPlaceholder"><span>◎</span><b>Камера әзірге қосылмаған</b><small>Түсірілімді бастау үшін батырманы басыңыз</small></div>
+            <video id="scanCamera" playsinline muted hidden></video>
+            <img id="scanPhotoPreview" alt="BioScan демоға түсірілген фото" hidden>
+            <canvas id="scanPhotoCanvas" hidden></canvas>
+            <span class="camera-scan-line" aria-hidden="true"></span>
+          </div>
+          <div class="camera-controls">
+            <button class="camera-button" id="startCamera" type="button">Камераны қосу</button>
+            <button class="camera-button camera-button-light" id="capturePhoto" type="button" disabled>Фотоға түсіру</button>
+            <button class="camera-button camera-button-quiet" id="stopCamera" type="button" hidden>Камераны жабу</button>
+          </div>
+          <p class="camera-status" id="cameraStatus" role="status" aria-live="polite">Камера тек өзіңіз бастаған кезде қосылады.</p>
+          <div class="camera-result" id="cameraResult" hidden>Фото дайын. Бұл тек визуалды демо; диагноз не өлшем анықталмайды.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="container stats-row">
+      <div class="glass"><b data-count="24">0</b><span>дәрігер</span></div>
+      <div class="glass"><b data-count="12">0</b><span>мамандық</span></div>
+      <div class="glass"><b id="appointmentCount" data-live-appointments="128">0</b><span>қабылдау</span></div>
+      <div class="glass"><b data-count="98">0</b><span>% ұнатты</span></div>
+    </section>
+    <section class="container home-shortcuts" aria-label="Жылдам өту">
+      <a class="shortcut-card" href="appointment.html"><span>01</span><b>Дәрігер таңдау</b><small>Маманмен қабылдауға жазылыңыз</small><i aria-hidden="true">↗</i></a>
+      <a class="shortcut-card" href="health.html"><span>02</span><b>Көрсеткіштер</b><small>Өлшемдеріңізді енгізіп, бақылаңыз</small><i aria-hidden="true">↗</i></a>
+      <a class="shortcut-card" href="learning.html"><span>03</span><b>Бейне оқу және кеңес</b><small>Сабақтар мен пайдалы мақалалар</small><i aria-hidden="true">↗</i></a>
+    </section>
+
+      </main>
+
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жеке кабинет — MedCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="appointment.html">Дәрігерге жазылу</a>
+      <a href="health.html">Көрсеткіштер</a>
+      <a href="learning.html">Бейне оқу</a>
+      <a href="contact.html">Байланыс</a>
+      <a href="profile.html" class="active" aria-current="page">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+  <main>
+    <section class="container page-intro">
+      <span class="chip">MEDCARE · АЛМАТЫ</span>
+      <h1>Жеке кабинет</h1>
+      <p>Қабылдау жазылымдары мен соңғы енгізілген денсаулық мәліметтері.</p>
+    </section>
+    <section class="container content-section auth-section" aria-labelledby="authHeading">
+      <div class="auth-intro"><span class="chip">PATIENT ACCOUNT</span><h2 id="authHeading">Аккаунтқа кіру немесе тіркелу</h2><p>Жеке денсаулық жазбаларыңыз аккаунтыңызда сақталады.</p></div>
+      <div class="auth-card glass">
+        <div class="auth-tabs" role="group" aria-label="Аккаунт әрекеті">
+          <button type="button" class="auth-tab" data-auth-mode="login" aria-pressed="true">Кіру</button>
+          <button type="button" class="auth-tab" data-auth-mode="register" aria-pressed="false">Тіркелу</button>
+        </div>
+        <p id="authStatus" class="auth-status" role="status" aria-live="polite">Тіркелу PHP және MySQL сервері іске қосылғанда жұмыс істейді.</p>
+        <form id="loginForm" class="auth-form">
+          <label for="authLoginEmail">Электрондық пошта</label>
+          <input id="authLoginEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="authLoginPassword">Құпиясөз</label>
+          <input id="authLoginPassword" name="password" type="password" autocomplete="current-password" required>
+          <button class="btn" type="submit">Аккаунтқа кіру</button>
+        </form>
+        <form id="registerForm" class="auth-form" hidden>
+          <label for="authRegisterName">Аты-жөні</label>
+          <input id="authRegisterName" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" required>
+          <label for="authRegisterEmail">Электрондық пошта</label>
+          <input id="authRegisterEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="authRegisterPassword">Құпиясөз (кемінде 8 таңба)</label>
+          <input id="authRegisterPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="authRegisterConfirm">Құпиясөзді қайталаңыз</label>
+          <input id="authRegisterConfirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="btn" type="submit">Тіркелу</button>
+        </form>
+        <div class="auth-signed-in" id="authSignedIn" hidden>
+          <span class="auth-avatar" aria-hidden="true">✓</span><div><b id="authUserName"></b><span id="authUserEmail"></span></div>
+          <button class="btn ghost" id="authLogout" type="button">Шығу</button>
+        </div>
+      </div>
+    </section>
+<section class="container content-section" id="account" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="chip">Пациент кабинеті</span>
+          <h2>Жеке кабинет</h2>
+        </div>
+        <a class="btn ghost account-link" href="appointment.html">Жазылуды басқару</a>
+      </div>
+      <div class="account-grid">
+        <article class="glass account-card">
+          <span>Келесі қабылдау</span>
+          <b id="nextAppointment">Жазылу жоқ</b>
+          <p id="nextAppointmentMeta">Дәрігерді таңдап, қабылдау уақытын брондаңыз.</p>
+        </article>
+        <article class="glass account-card">
+          <span>Соңғы талдау</span>
+          <b id="latestHealth">Дерек жоқ</b>
+          <p id="latestHealthMeta">Көрсеткіштер бетінен өлшем қосыңыз.</p>
+        </article>
+        <article class="glass account-card">
+          <span>Жалпы жазылулар</span>
+          <b id="appointmentTotal">0</b>
+          <p>Сіз жасаған қабылдау брондары.</p>
+        </article>
+      </div>
+    </section>
+
+    
+  </main>
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+

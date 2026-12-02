@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дәрігерге жазылу — MedCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="appointment.html" class="active" aria-current="page">Дәрігерге жазылу</a>
+      <a href="health.html">Көрсеткіштер</a>
+      <a href="learning.html">Бейне оқу</a>
+      <a href="contact.html">Байланыс</a>
+      <a href="profile.html">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="doctor-kicker">MEDCARE ҚАБЫЛДАУЫ</span>
+    <h1>Өзіңізге маман таңдаңыз</h1>
+    <p class="sub">Карточканы басып, дәрігер туралы мәліметті қарап шығыңыз.</p>
+    <div class="doctor-filters glass">
+      <label for="doctorSearch">Дәрігерді іздеу
+        <input id="doctorSearch" type="search" placeholder="Аты немесе мамандығы">
+      </label>
+      <label for="specialtyFilter">Мамандық
+        <select id="specialtyFilter">
+          <option value="">Барлық мамандық</option>
+          <option value="Терапевт">Терапевт</option>
+          <option value="Кардиолог">Кардиолог</option>
+          <option value="Невролог">Невролог</option>
+          <option value="Педиатр">Педиатр</option>
+        </select>
+      </label>
+      <label for="dayFilter">Қабылдау күні
+        <select id="dayFilter">
+          <option value="">Кез келген күн</option>
+          <option value="1">Дүйсенбі</option>
+          <option value="2">Сейсенбі</option>
+          <option value="3">Сәрсенбі</option>
+          <option value="4">Бейсенбі</option>
+          <option value="5">Жұма</option>
+          <option value="6">Сенбі</option>
+        </select>
+      </label>
+      <p class="doctor-filter-note">Кесте — демо ақпарат. Бос уақытты жазылу алдында нақтылаңыз.</p>
+    </div>
+    <div id="doctors" class="grid pick"></div>
+
+    <article class="doctor-details glass" id="doctorDetails" hidden aria-live="polite">
+      <div class="doctor-details-icon" id="doctorDetailInitials" aria-hidden="true">Д</div>
+      <div class="doctor-details-copy"><span>ТАҢДАЛҒАН МАМАН</span><h3 id="doctorDetailName"></h3><p><b id="doctorDetailSpecialty"></b><i aria-hidden="true">·</i><span id="doctorDetailExperience"></span></p></div>
+      <a class="btn doctor-detail-action" id="doctorDetailAction" href="#appointmentForm">Жазылу формасына өту</a>
+    </article>
+
+    <form id="appointmentForm" class="glass form">
+      <label for="name">Аты-жөні</label>
+      <input id="name" name="name" type="text" required minlength="3">
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" required placeholder="+7 7__ ___ __ __">
+      <label for="doctor">Таңдалған дәрігер</label>
+      <input id="doctor" name="doctor" type="text" required readonly placeholder="Жоғарыдан дәрігерді таңдаңыз">
+      <label for="date">Күні мен уақыты</label>
+      <input id="date" name="visit_at" type="datetime-local" required>
+      <button class="btn" type="submit">Жазылу</button>
+    </form>
+
+    <h2>Менің жазылуларым</h2>
+    <section class="appointment-reminder glass" id="appointmentReminder" aria-live="polite">
+      <div class="reminder-icon" aria-hidden="true">◷</div>
+      <div class="reminder-copy"><span class="chip">КЕЛЕСІ ҚАБЫЛДАУ</span><h3 id="reminderTitle">Әзірге қабылдау жоспарланбаған</h3><p id="reminderText">Жазылғаннан кейін еске салғыш осы жерде көрінеді.</p></div>
+      <button class="btn ghost" id="reminderDownload" type="button" hidden>Күнтізбеге қосу</button>
+    </section>
+    <div class="table-wrap glass">
+      <table>
+        <thead><tr><th>Аты-жөні</th><th>Телефон</th><th>Дәрігер</th><th>Уақыты</th><th></th></tr></thead>
+        <tbody id="appointmentList"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+
+

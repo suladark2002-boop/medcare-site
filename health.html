@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Денсаулық көрсеткіштері — MedCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="appointment.html">Дәрігерге жазылу</a>
+      <a href="health.html" class="active" aria-current="page">Көрсеткіштер</a>
+      <a href="learning.html">Бейне оқу</a>
+      <a href="contact.html">Байланыс</a>
+      <a href="profile.html">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Денсаулық көрсеткіштері</h1>
+
+    <div class="two">
+      <form id="healthForm" class="glass form">
+        <label for="pulse">Пульс (соққы/мин)</label>
+        <input id="pulse" type="number" min="30" max="220" required>
+        <label for="systolic">Жоғарғы қысым</label>
+        <input id="systolic" type="number" min="60" max="260" required>
+        <label for="diastolic">Төменгі қысым</label>
+        <input id="diastolic" type="number" min="30" max="160" required>
+        <label for="weight">Салмақ (кг)</label>
+        <input id="weight" type="number" step="0.1" min="2" max="400" required>
+        <label for="height">Бой (см)</label>
+        <input id="height" type="number" min="50" max="250" required>
+        <button class="btn" type="submit">Сақтау</button>
+        <button class="btn ghost" type="button" id="demoBtn">Демо деректер</button>
+      </form>
+
+      <div class="glass chart-box">
+        <h3>Динамика</h3>
+        <svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Көрсеткіштер графигі"></svg>
+        <div class="legend"><span class="l1">Пульс</span><span class="l2">Жоғарғы қысым</span></div>
+      </div>
+    </div>
+
+    <div class="grid stats">
+      <div class="glass"><span>Орташа пульс</span><b id="avgPulse">—</b></div>
+      <div class="glass"><span>Орташа қысым</span><b id="avgBp">—</b></div>
+      <div class="glass"><span>Соңғы салмақ</span><b id="lastWeight">—</b></div>
+      <div class="glass"><span>BMI</span><b id="bmi">—</b></div>
+    </div>
+
+    <section class="wellness-journal">
+      <div class="wellness-heading">
+        <div><span class="chip">КҮНДЕЛІКТІ ӘДЕТТЕР</span><h2>Денсаулық күнделігі</h2><p>Ұйқы, су, қадам және көңіл күйді белгілеп, соңғы 7 күнді бақылаңыз.</p></div>
+        <span class="wellness-local-note">Дерек осы браузерде сақталады</span>
+      </div>
+      <div class="wellness-layout">
+        <form id="wellnessForm" class="glass form wellness-form">
+          <label for="wellnessDate">Күні</label>
+          <input id="wellnessDate" type="date" required>
+          <label for="sleepHours">Ұйқы (сағат)</label>
+          <input id="sleepHours" type="number" min="0" max="24" step="0.5" placeholder="Мысалы, 7.5" required>
+          <label for="waterGlasses">Су (стақан)</label>
+          <input id="waterGlasses" type="number" min="0" max="30" step="1" placeholder="Мысалы, 6" required>
+          <label for="dailySteps">Қадам саны</label>
+          <input id="dailySteps" type="number" min="0" max="100000" step="1" placeholder="Мысалы, 6500" required>
+          <label for="dailyMood">Көңіл күй</label>
+          <select id="dailyMood" required>
+            <option value="great">Тамаша</option>
+            <option value="good">Жақсы</option>
+            <option value="okay">Орташа</option>
+            <option value="tired">Шаршадым</option>
+            <option value="low">Көңілсіз</option>
+          </select>
+          <button class="btn" type="submit">Күнді сақтау</button>
+        </form>
+        <div class="wellness-chart-panel glass">
+          <div class="wellness-chart-heading"><h3>Соңғы 7 күн</h3><p>Өз жазбаларыңыз бойынша</p></div>
+          <div class="wellness-charts" id="wellnessCharts" aria-live="polite"></div>
+          <p class="note">Бұл күнделік өзіндік бақылауға арналған, диагноз қоймайды.</p>
+        </div>
+      </div>
+    </section>
+    <div class="table-wrap glass">
+      <table>
+        <thead><tr><th>Күні</th><th>Пульс</th><th>Қысым</th><th>Салмақ</th><th>Баға</th><th></th></tr></thead>
+        <tbody id="healthList"></tbody>
+      </table>
+    </div>
+    <p class="note">Сайт диагноз қоймайды. Көрсеткіштер қалыптан тыс болса, дәрігерге жүгініңіз.</p>
+  </main>
+
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+
+

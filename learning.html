@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бейне оқу және пайдалы мақалалар — MedCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><i></i>Med<span>Care</span></a>
+    <nav aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="appointment.html">Дәрігерге жазылу</a>
+      <a href="health.html">Көрсеткіштер</a>
+      <a href="learning.html" class="active" aria-current="page">Бейне оқу</a>
+      <a href="contact.html">Байланыс</a>
+      <a href="profile.html">Жеке кабинет</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Тілді таңдау">
+      <button type="button" data-language="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-language="ru" aria-pressed="false">РУС</button>
+    </div>
+  </header>
+  <main>
+    <section class="container page-intro">
+      <span class="chip">MEDCARE · АЛМАТЫ</span>
+      <h1>Үйреніңіз және пайдалы кеңес алыңыз</h1>
+      <p>Денсаулық туралы қысқа сабақтарды, мақалаларды және жиі қойылатын жауаптарды бір жерден табыңыз.</p>
+    </section>
+<section class="container learning-section" id="learning">
+      <div class="section-heading">
+        <div>
+          <span class="chip">MedCare Academy</span>
+          <h2>Бейне оқыту орталығы</h2>
+          <p class="learning-intro">Күнделікті денсаулық туралы пайдалы тақырыптарды қысқа бейнесабақтардан көріңіз.</p>
+        </div>
+        <span class="learning-count"><b>03</b><span>қысқа сабақ</span></span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card lesson-featured" data-video="lEXBxijQREo" data-title="Қант денсаулыққа қалай әсер етеді?">
+          <div class="lesson-cover nutrition-cover">
+            <span class="lesson-series">01 <i>/</i> 03</span>
+            <span class="lesson-illustration" aria-hidden="true">🥗</span>
+            <button class="lesson-play" type="button" aria-label="Қант денсаулыққа қалай әсер етеді? сабағын көру"><span>▶</span></button>
+            <span class="lesson-time">4:59</span>
+          </div>
+          <div class="lesson-info">
+            <span class="lesson-tag">Қоректену</span>
+            <h3>Қант денсаулыққа қалай әсер етеді?</h3>
+            <p>Қандағы қант деңгейі мен оның ағзаға әсері туралы қысқа сабақ.</p>
+            <span class="lesson-open">Сабақты көру <b>↗</b></span>
+          </div>
+        </article>
+
+        <article class="lesson-card" data-video="WuyPuH9ojCE" data-title="Стресс миға қалай әсер етеді?">
+          <div class="lesson-cover stress-cover">
+            <span class="lesson-series">02 <i>/</i> 03</span>
+            <span class="lesson-illustration" aria-hidden="true">🧠</span>
+            <button class="lesson-play" type="button" aria-label="Стресс миға қалай әсер етеді? сабағын көру"><span>▶</span></button>
+            <span class="lesson-time">5:16</span>
+          </div>
+          <div class="lesson-info">
+            <span class="lesson-tag">Психикалық денсаулық</span>
+            <h3>Стресс миға қалай әсер етеді?</h3>
+            <p>Стрестің ми, сезім және мінез-құлыққа ықпалы.</p>
+            <span class="lesson-open">Сабақты көру <b>↗</b></span>
+          </div>
+        </article>
+
+        <article class="lesson-card" data-video="iCvmsUvHk28" data-title="Бақытты және ұзақ өмірдің сыры">
+          <div class="lesson-cover heart-cover">
+            <span class="lesson-series">03 <i>/</i> 03</span>
+            <span class="lesson-illustration" aria-hidden="true">💚</span>
+            <button class="lesson-play" type="button" aria-label="Бақытты және ұзақ өмірдің сыры сабағын көру"><span>▶</span></button>
+            <span class="lesson-time">12:46</span>
+          </div>
+          <div class="lesson-info">
+            <span class="lesson-tag">Ұзақ өмір</span>
+            <h3>Бақытты және ұзақ өмірдің сыры</h3>
+            <p>Жақын қарым-қатынас денсаулық пен өмір ұзақтығына қалай әсер етеді.</p>
+            <span class="lesson-open">Сабақты көру <b>↗</b></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="video-modal-backdrop" data-close-video></div>
+      <div class="video-modal-panel">
+        <div class="video-modal-head">
+          <h3 id="videoModalTitle">Бейне сабақ</h3>
+          <button type="button" id="closeVideo" aria-label="Жабу">×</button>
+        </div>
+        <div class="video-frame-wrap">
+          <iframe id="lessonVideo" title="Оқу бейнесі" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+    <section class="container content-section" id="articles">
+      <div class="section-heading">
+        <div>
+          <span class="chip">Денсаулық кеңесі</span>
+          <h2>Пайдалы мақалалар</h2>
+        </div>
+      </div>
+      <div class="article-grid">
+        <article class="article-card" id="article-nutrition">
+          <span class="article-icon" aria-hidden="true"><svg class="article-icon-svg" viewBox="0 0 48 48"><path d="M39 8C23 7 11 14 9 27c-1 8 4 13 12 12C34 37 41 24 39 8Z"/><path d="M10 39 31 17M19 30l-1-9m8 2 8 1"/></svg></span>
+          <span class="article-category">Дұрыс тамақтану</span>
+          <h3>Күніне қалай теңдестірілген тамақтану керек?</h3>
+          <p>Табақтағы ақуыз, көкөніс және күрделі көмірсулар үлесін қарапайым ережемен жоспарлаңыз.</p>
+          <a href="health.html">Көрсеткіштерді тексеру →</a><button class="favorite-toggle" type="button" data-favorite-id="nutrition" aria-pressed="false">☆ Таңдаулыларға сақтау</button>
+        </article>
+        <article class="article-card" id="article-checkup">
+          <span class="article-icon" aria-hidden="true"><svg class="article-icon-svg" viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11l15-6Z"/><path d="m17 24 5 5 10-11"/></svg></span>
+          <span class="article-category">Аурудың алдын алу</span>
+          <h3>Жылдық денсаулық тексерісін өткізіп алмаңыз</h3>
+          <p>Қан қысымы, пульс және жеке факторлар бойынша бақылау ерте белгілерді байқауға көмектеседі.</p>
+          <a href="appointment.html">Дәрігерге жазылу →</a><button class="favorite-toggle" type="button" data-favorite-id="checkup" aria-pressed="false">☆ Таңдаулыларға сақтау</button>
+        </article>
+        <article class="article-card" id="article-first-aid">
+          <span class="article-icon" aria-hidden="true"><svg class="article-icon-svg" viewBox="0 0 48 48"><path d="M9 21a15 15 0 0 1 30 0v4H9v-4Z"/><path d="M7 25h34v8a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4v-8Z"/><path d="M24 27v10m-5-5h10"/></svg></span>
+          <span class="article-category">Алғашқы көмек</span>
+          <h3>Шұғыл жағдайда алғашқы әрекет</h3>
+          <p>Бетіңіздің қауіпсіздігіне көз жеткізіп, 103 немесе жергілікті жедел жәрдем қызметіне хабарласыңыз.</p>
+          <a href="#faq">Жиі қойылатын сұрақтар →</a><button class="favorite-toggle" type="button" data-favorite-id="first-aid" aria-pressed="false">☆ Таңдаулыларға сақтау</button>
+        </article>
+      </div>
+      <section class="saved-articles" id="savedArticles" hidden>
+        <h3>Таңдаулы мақалалар</h3>
+        <div class="favorite-list" id="savedArticleList"></div>
+      </section>
+    </section>
+
+    <section class="container content-section" id="faq">
+      <div class="section-heading">
+        <div>
+          <span class="chip">Жауаптарды жылдам табыңыз</span>
+          <h2>Жиі қойылатын сұрақтар</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Дәрігерге қабылдауға қалай дайындалу керек?</summary>
+          <p>Өткен талдау, дәрі-дәрмектер тізімі және негізгі шағымдарыңыз туралы жазба алыңыз. Ағымдағы белгілерді және олардың басталған уақытын еске сақтаңыз.</p>
+        </details>
+        <details>
+          <summary>Талдауды қалай тапсыруға болады?</summary>
+          <p>Жазылу бөлімі арқылы маман таңдап, күн мен уақытты көрсетіңіз. Нәтиже болғаннан кейін жеке кабинеттің деректер бөлімін тексеріңіз.</p>
+        </details>
+        <details>
+          <summary>Денсаулық көрсеткіштерін қалай енгіземін?</summary>
+          <p>«Көрсеткіштер» бетіне өтіп, пульс, қан қысымы, салмақ және бойды енгізіңіз. Деректер динамика графигінде көрсетіледі.</p>
+        </details>
+        <details>
+          <summary>Көрсеткіштер кестеден тыс болса не істеу керек?</summary>
+          <p>Өлшемді демалған күйде қайта алыңыз. Ұзақ сақталған ауытқу болса немесе ауыртпалық бар болса, дәрігерге жүгініңіз. Сайт диагноз қоймайды.</p>
+        </details>
+      </div>
+    </section>
+
+    
+  </main>
+  <footer>© 2026 MedCare · 2-топ · MedTech жобасы<p id="storageMode" class="note storage-mode" role="status"></p></footer>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
+
+
+
